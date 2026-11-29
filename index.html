@@ -62,6 +62,10 @@
     .paypal-slot [id^="paypal-button-container"] iframe { color-scheme: light; }
     .email-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
     .email-link:hover { color: #a5f3fc; }
+    /* Hero: text sits close under the header instead of centred next to the tall phone */
+    .hero-inner { padding-top: 2rem; }
+    @media (min-width: 640px) { .hero-inner { padding-top: 2.5rem; } }
+    @media (min-width: 1024px) { .hero-inner { align-items: start; padding-top: 3rem; } .hero-inner > :first-child { padding-top: 2.5rem; } }
   </style>
   <script src="site.config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -109,11 +113,10 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section id="top" class="relative -mt-16 overflow-hidden pt-16 sm:-mt-[4.5rem] sm:pt-[4.5rem]" aria-labelledby="hero-title">
-      <div class="pointer-events-none absolute inset-0 grid-bg" aria-hidden="true"></div>
       <canvas class="pointer-events-none absolute inset-0 h-full w-full" data-wave aria-hidden="true"></canvas>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-navy-950" aria-hidden="true"></div>
 
-      <div class="container-site relative grid items-center gap-14 pb-28 pt-12 sm:pb-36 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+      <div class="container-site hero-inner relative grid items-center gap-14 pb-28 sm:pb-36 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div class="max-w-2xl">
           <p class="eyebrow reveal">
             <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-60 motion-reduce:hidden"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span></span>
