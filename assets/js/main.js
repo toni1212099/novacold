@@ -32,6 +32,7 @@
   // With no demo phone, the booking button becomes the main (glowing) action.
   if (!telHref && booking) {
     $$('[data-cta="booking"]').forEach(function (a) {
+      if (a.closest('[data-hero-ctas]')) return; // hero already has "Start free trial" as its main button
       a.classList.remove('btn-ghost'); a.classList.add('btn-primary');
     });
   }
@@ -162,39 +163,55 @@
     update();
   }
 
-  /* ---------------- Phone mock loop ---------------- */
+  /* ---------------- Phone mock: looping typed conversation ---------------- */
   var phoneEl = $('[data-phone]');
-  if (phoneEl) {
-    var bubbles = $$('.bubble', phoneEl);
+  var chat = phoneEl && $('[data-chat]', phoneEl);
+  if (phoneEl && chat) {
+    var bubbles = $$('.bubble', chat);
+    var typing = $('[data-typing]', chat);
+    var booked = $('[data-booked]', phoneEl);
     var flows = $$('[data-flow]');
     var setState = function (s) {
       phoneEl.setAttribute('data-state', s);
-      var active = s === 'sms' ? 'booked' : s;
-      flows.forEach(function (f) { f.classList.toggle('is-active', f.getAttribute('data-flow') === active); });
+      flows.forEach(function (f) { f.classList.toggle('is-active', f.getAttribute('data-flow') === s); });
     };
 
     if (reduceMotion) {
-      // Static final frame: job booked + owner text.
-      bubbles.forEach(function (b) { b.classList.add('show'); });
-      setState('sms');
+      // Static final frame: whole conversation + booking card (already in the HTML).
+      setState('booked');
     } else {
-      var timeline = [
-        [0, function () { bubbles.forEach(function (b) { b.classList.remove('show'); }); setState('ring'); }],
-        [2600, function () { setState('talk'); }],
-        [3000, function () { bubbles[0] && bubbles[0].classList.add('show'); }],
-        [4300, function () { bubbles[1] && bubbles[1].classList.add('show'); }],
-        [5600, function () { bubbles[2] && bubbles[2].classList.add('show'); }],
-        [7300, function () { bubbles[3] && bubbles[3].classList.add('show'); }],
-        [9000, function () { setState('booked'); }],
-        [11000, function () { setState('sms'); }],
-      ];
-      var LOOP = 15000;
       var timers = [];
       var running = false;
+      var later = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+      var reset = function () {
+        chat.classList.remove('fading');
+        bubbles.forEach(function (b) { b.classList.remove('show'); });
+        typing.classList.remove('show');
+        booked.classList.remove('show');
+      };
       var run = function () {
         timers.forEach(clearTimeout); timers = [];
-        timeline.forEach(function (t) { timers.push(setTimeout(t[1], t[0])); });
-        timers.push(setTimeout(run, LOOP));
+        reset();
+        setState('ring');
+        var t = 1500;
+        later(t, function () { setState('talk'); });
+        t += 500;
+        bubbles.forEach(function (b) {
+          var who = b.classList.contains('ai') ? 'ai' : 'caller';
+          var typeMs = who === 'ai' ? 1300 : 900;
+          later(t, function () {
+            typing.className = 'typing show ' + who;
+            chat.insertBefore(typing, b); // dots appear where the message will be
+          });
+          t += typeMs;
+          later(t, function () { typing.classList.remove('show'); b.classList.add('show'); });
+          t += 1100 + Math.min(1400, b.textContent.length * 18); // reading time
+        });
+        later(t, function () { booked.classList.add('show'); setState('booked'); });
+        t += 4200; // pause on the result
+        later(t, function () { chat.classList.add('fading'); booked.classList.remove('show'); });
+        t += 600;
+        later(t, run);
       };
       var start = function () { if (!running) { running = true; run(); } };
       var stop = function () { running = false; timers.forEach(clearTimeout); timers = []; };
@@ -210,6 +227,57 @@
         if (document.hidden) stop(); else if (visible) start();
       });
     }
+  }
+
+  /* ---------------- AI orb: pause its CSS animation when the hero is off screen ---------------- */
+  var hero = $('#top');
+  if (hero && $('.ai-orb', hero) && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      hero.classList.toggle('hero-paused', !entries[0].isIntersecting);
+    }).observe(hero);
+  }
+
+  /* ---------------- Mobile menu ---------------- */
+  var menuBtn = $('[data-menu-toggle]');
+  var menu = $('[data-menu]');
+  var backdrop = $('[data-menu-backdrop]');
+  if (menuBtn && menu) {
+    var isOpen = false;
+    var setMenu = function (open, returnFocus) {
+      isOpen = open;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('is-open', open);
+      if (backdrop) backdrop.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open); // stops the page scrolling behind
+      if (open) {
+        menu.removeAttribute('inert');
+        var first = $('a', menu); if (first) first.focus();
+      } else {
+        menu.setAttribute('inert', '');
+        if (returnFocus) menuBtn.focus();
+      }
+    };
+    menuBtn.addEventListener('click', function () { setMenu(!isOpen, true); });
+    // Tapping a link closes the menu; the browser then scrolls to the section.
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false, false); }); });
+    if (backdrop) backdrop.addEventListener('click', function () { setMenu(false, false); });
+    document.addEventListener('click', function (e) {
+      if (isOpen && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false, false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') { e.preventDefault(); setMenu(false, true); return; }
+      if (e.key === 'Tab') { // keep keyboard focus inside the button + menu while open
+        var items = [menuBtn].concat($$('a', menu));
+        var i = items.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+      }
+    });
+    var mq = window.matchMedia('(min-width: 1024px)');
+    var onMq = function () { if (mq.matches && isOpen) setMenu(false, false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
   }
 
   /* ---------------- Hero waveform background ---------------- */

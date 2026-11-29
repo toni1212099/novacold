@@ -1,0 +1,176 @@
+/* Homepage: wide hero, CTA row, feature chips, AI orb, chat phone, mobile menu.
+   Hand-written (styles.css is pre-built Tailwind). Animations use transform/opacity only
+   and stop for prefers-reduced-motion. */
+
+/* ---------- Wider layout for header + hero ---------- */
+.container-wide { max-width: 1340px; }
+.hero-inner { padding-top: 2rem; }
+@media (min-width: 640px) { .hero-inner { padding-top: 2.5rem; } }
+@media (min-width: 1024px) {
+  .hero-inner { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: 3rem; padding-top: 3rem; }
+}
+@media (min-width: 1280px) { .hero-inner { gap: 5rem; } }
+
+/* ---------- Hero CTAs ---------- */
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.hero-ctas .btn { justify-content: center; }
+@media (max-width: 639px) { .hero-ctas .btn { flex: 1 1 100%; } }
+.hero-note { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin-top: 1rem; font-size: .9rem; color: #94a3b8; }
+.hero-note .dot { color: #22d3ee; }
+.hero-note svg { width: 1rem; height: 1rem; color: #22d3ee; }
+
+.hero-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+.hero-chips li {
+  display: inline-flex; align-items: center; gap: .55rem; padding: .55rem .9rem .55rem .6rem;
+  border-radius: 999px; border: 1px solid rgb(255 255 255 / .09); background: rgb(255 255 255 / .035);
+  color: #e2e8f0; font-size: .9rem; font-weight: 500;
+}
+.hero-chips .ic {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px;
+  background: rgb(34 211 238 / .12); color: #67e8f9;
+}
+.hero-chips svg { width: 1rem; height: 1rem; }
+
+/* ---------- Visual column: orb + phone ---------- */
+.hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hero-visual .phone { position: relative; z-index: 2; }
+/* Mobile/tablet: soft static glow only */
+.hero-visual::before {
+  content: ""; position: absolute; z-index: 0; left: 50%; top: 42%; width: 120%; max-width: 460px; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(34 211 238 / .16) 0%, rgb(47 123 255 / .10) 38%, transparent 68%);
+}
+@media (min-width: 1024px) { .hero-visual::before { display: none; } }
+
+/* Orb: desktop only. display:none below 1024px also means no animation runs there.
+   Centred a little right of and above the phone's middle, so it peeks out around it. */
+.ai-orb { display: none; }
+@media (min-width: 1024px) {
+  .ai-orb {
+    display: block; position: absolute; z-index: 1; pointer-events: none;
+    width: 540px; height: 540px; top: -60px; left: calc(50% + 70px - 270px);
+  }
+}
+.ai-orb > * { position: absolute; inset: 0; margin: auto; border-radius: 50%; }
+.orb-glow {
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, rgb(34 211 238 / .20) 0%, rgb(47 123 255 / .11) 34%, transparent 64%);
+  animation: orb-breathe 4.8s ease-in-out infinite;
+}
+.orb-core {
+  width: 62%; height: 62%;
+  background:
+    radial-gradient(circle at 38% 32%, rgb(165 243 252 / .38), transparent 30%),
+    radial-gradient(circle, rgb(34 211 238 / .42) 0%, rgb(47 123 255 / .30) 42%, rgb(47 123 255 / .10) 62%, transparent 72%);
+  animation: orb-talk 1.8s ease-in-out infinite;
+}
+.orb-ring {
+  width: 56%; height: 56%; border: 1px solid rgb(103 232 249 / .35);
+  opacity: 0; animation: orb-ring 4.2s cubic-bezier(.2, .6, .3, 1) infinite;
+}
+.orb-ring:nth-child(4) { animation-delay: 1.4s; }
+.orb-ring:nth-child(5) { animation-delay: 2.8s; }
+.orb-wave { width: 100%; height: 30%; border-radius: 0; overflow: visible; opacity: .5; }
+.orb-wave path { fill: none; stroke: rgb(165 243 252 / .5); stroke-width: 1.2; stroke-linecap: round; transform-origin: center; transform-box: fill-box; animation: orb-wave 1.4s ease-in-out infinite; }
+.orb-wave path:nth-child(2) { stroke: rgb(47 123 255 / .55); animation-delay: .25s; }
+.orb-wave path:nth-child(3) { stroke: rgb(103 232 249 / .3); animation-delay: .5s; }
+
+@keyframes orb-breathe { 0%, 100% { transform: scale(.94); opacity: .8; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes orb-talk { 0%, 100% { transform: scale(1); opacity: .9; } 30% { transform: scale(1.05); opacity: 1; } 55% { transform: scale(.98); opacity: .85; } 75% { transform: scale(1.03); opacity: 1; } }
+@keyframes orb-ring { 0% { transform: scale(.9); opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+@keyframes orb-wave { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1.15); } }
+/* Pause when the hero is off screen (set by main.js) */
+.hero-paused .ai-orb * { animation-play-state: paused; }
+
+/* ---------- Phone: chat conversation ---------- */
+.chat { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 9px; padding: 50px 13px 14px; }
+.call-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-shrink: 0;
+  border-radius: 14px; padding: 8px 11px; border: 1px solid rgb(34 211 238 / .25); background: rgb(34 211 238 / .07);
+}
+.call-bar b { display: block; font-size: 11.5px; font-weight: 600; color: #a5f3fc; }
+.call-bar span { display: block; font-size: 10px; color: #94a3b8; }
+.call-bar .when-ring { display: none; }
+.phone[data-state="ring"] .call-bar .when-ring { display: block; }
+.phone[data-state="ring"] .call-bar .when-talk { display: none; }
+.phone[data-state="ring"] .call-bar { animation: ring-pulse 1s ease-in-out infinite; }
+@keyframes ring-pulse { 50% { border-color: rgb(34 211 238 / .6); box-shadow: 0 0 0 4px rgb(34 211 238 / .08); } }
+
+.chat .bubble { display: none; max-width: 88%; }
+.chat .bubble.show { display: block; opacity: 1; transform: none; animation: bubble-in .35s ease both; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.typing { display: none; gap: 4px; align-items: center; padding: 10px 12px; border-radius: 14px; width: fit-content; }
+.typing.show { display: inline-flex; animation: bubble-in .25s ease both; }
+.typing.ai { align-self: flex-start; background: rgb(34 211 238 / .1); border: 1px solid rgb(34 211 238 / .25); border-bottom-left-radius: 4px; }
+.typing.caller { align-self: flex-end; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .1); border-bottom-right-radius: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; animation: typing-dot 1s ease-in-out infinite; }
+.typing.ai i { background: #67e8f9; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+
+.booked-card {
+  position: absolute; left: 11px; right: 11px; bottom: 12px; z-index: 3;
+  display: flex; gap: 10px; align-items: center; padding: 11px 12px; border-radius: 16px;
+  background: rgba(13, 28, 56, .95); border: 1px solid rgb(52 211 153 / .35);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .85), 0 0 0 1px rgb(255 255 255 / .03);
+  opacity: 0; transform: translateY(24px); transition: opacity .45s ease, transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.booked-card.show { opacity: 1; transform: none; }
+.booked-card .ok { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(52 211 153 / .15); color: #6ee7b7; }
+.booked-card .ok svg { width: 18px; height: 18px; }
+.booked-card b { display: block; color: #fff; font-size: 13px; }
+.booked-card span { display: block; color: #94a3b8; font-size: 11px; line-height: 1.35; }
+.chat.fading { opacity: 0; transition: opacity .5s ease; }
+
+/* ---------- Header: desktop links vs. mobile menu ---------- */
+.nav-desktop { display: none; align-items: center; gap: 1.25rem; }
+.nav-toggle {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .75rem;
+  color: #e2e8f0; border: 1px solid rgb(255 255 255 / .1); background: rgb(255 255 255 / .04); cursor: pointer;
+}
+.nav-toggle:hover { background: rgb(255 255 255 / .08); }
+.nav-toggle:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.nav-toggle .bars { position: relative; width: 18px; height: 12px; }
+.nav-toggle .bars i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease, top .25s ease; }
+.nav-toggle .bars i:nth-child(1) { top: 0; }
+.nav-toggle .bars i:nth-child(2) { top: 5px; }
+.nav-toggle .bars i:nth-child(3) { top: 10px; }
+.nav-toggle[aria-expanded="true"] .bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+.mobile-menu {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 60;
+  background: #050b1a; border-bottom: 1px solid rgb(255 255 255 / .08);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .8);
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+}
+.mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .22s ease, visibility 0s; }
+.mobile-menu ul { list-style: none; margin: 0; padding: .75rem 1.25rem 1.25rem; display: grid; gap: .25rem; }
+.mobile-menu a.mm-link { display: block; padding: .9rem .5rem; border-radius: .6rem; font-size: 1.05rem; font-weight: 500; color: #e2e8f0; }
+.mobile-menu a.mm-link:hover, .mobile-menu a.mm-link:focus-visible { background: rgb(255 255 255 / .05); color: #fff; outline: none; }
+.mobile-menu li + li { border-top: 1px solid rgb(255 255 255 / .05); }
+.mobile-menu .btn { width: 100%; justify-content: center; margin-top: .75rem; }
+.menu-backdrop {
+  position: fixed; inset: 0; z-index: 40; background: rgba(2, 5, 12, .7);
+  opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s linear .22s;
+}
+.menu-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity .22s ease, visibility 0s; }
+html.menu-open, html.menu-open body { overflow: hidden; }
+html.menu-open .site-header { background-color: #050b1a; border-color: rgb(255 255 255 / .07); }
+
+@media (min-width: 1024px) {
+  .nav-desktop { display: flex; }
+  .nav-toggle, .mobile-menu, .menu-backdrop { display: none; }
+}
+
+/* ---------- Reduced motion: no animations at all ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ai-orb *, .typing i, .phone[data-state="ring"] .call-bar, .chat .bubble.show, .typing.show { animation: none !important; }
+  .orb-ring { opacity: .2; transform: scale(1.2); }
+  .orb-ring:nth-child(5) { transform: scale(1.5); opacity: .1; }
+  .booked-card, .mobile-menu, .menu-backdrop, .nav-toggle .bars i { transition: none !important; }
+}
