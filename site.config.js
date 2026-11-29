@@ -9,7 +9,7 @@
  */
 window.SITE_CONFIG = {
   // Contact email shown in the footer. Example: "hello@novacold.agency"
-  email: "",
+  email: "novacold.agency@gmail.com",
 
   // Phone number of the live AI demo line. Used by every "Call our AI now"
   // and "Hear it live" button. Write it the way you want it displayed,

@@ -50,6 +50,8 @@
     if (!email) return a.remove();
     a.href = 'mailto:' + email; a.textContent = email; a.hidden = false;
   });
+  // Email links inside sentences (FAQ, checkout, legal pages): use the address from site.config.js.
+  if (email) $$('[data-email-inline]').forEach(function (a) { a.href = 'mailto:' + email; a.textContent = email; });
 
   // Free-trial wording
   if (!trialDays) $$('[data-trial]').forEach(function (el) { el.remove(); });

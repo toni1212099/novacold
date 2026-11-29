@@ -80,6 +80,8 @@
     .paypal-loading { color: #475569; text-align: center; padding: 1.5rem 0; font-size: .925rem; }
     .co-done { text-align: center; padding: 1rem 0; }
     .co-done .tick { width: 3.5rem; height: 3.5rem; margin: 0 auto 1rem; border-radius: 99px; display: grid; place-items: center; background: rgb(34 211 238 / .15); color: #67e8f9; }
+    .email-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .email-link:hover { color: #a5f3fc; }
   </style>
   <script src="site.config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -188,6 +190,7 @@
           <div class="tick"><svg width="28" height="28" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd"/></svg></div>
           <h1>You're in!</h1>
           <p class="mt-3 text-lg text-slate-300">We'll contact you within 24 hours to set up your AI receptionist.</p>
+          <p class="mt-4 text-slate-400">Questions? Email <a href="mailto:novacold.agency@gmail.com" class="email-link" data-email-inline>novacold.agency@gmail.com</a></p>
           <a href="./" class="btn btn-ghost mt-8">Back to home</a>
         </div>
       </section>
@@ -207,7 +210,7 @@
     <div class="container-site flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p class="text-slate-500">© <span data-year>2026</span> NovaCold. All rights reserved.</p>
       <div class="flex flex-wrap gap-5">
-        <a href="#" class="text-slate-300 hover:text-cyan-300" data-email hidden></a>
+        <a href="mailto:novacold.agency@gmail.com" class="text-slate-300 hover:text-cyan-300" data-email>novacold.agency@gmail.com</a>
         <a href="privacy.html" class="text-slate-400 hover:text-white">Privacy</a>
         <a href="terms.html" class="text-slate-400 hover:text-white">Terms</a>
       </div>
