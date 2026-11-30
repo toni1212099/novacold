@@ -1,6 +1,6 @@
 # NovaCold
 
-> NovaCold sets up and manages AI receptionists for plumbing and HVAC businesses in the United States. Calls the business forwards to NovaCold are answered 24/7 by an AI voice agent that answers common questions, collects the caller's details, flags urgent calls, books jobs or requests callbacks, and texts the owner a summary of every call.
+> NovaCold sets up and manages AI receptionists for plumbing and HVAC businesses in the United States. Calls the business forwards to NovaCold are answered 24/7 by an AI voice agent that answers common questions, captures the caller's details and preferred time, flags urgent calls, and texts the owner to confirm the job. On the Pro plan it also books jobs directly into the owner's calendar and transfers urgent calls.
 
 ## Who it's for
 
@@ -12,21 +12,21 @@
 
 1. We learn the business: services, hours, service area, and how the owner wants jobs booked.
 2. We build and test the AI receptionist. The owner hears it before it goes live and keeps their number.
-3. It answers calls, collects details, marks urgent calls, books or requests a callback, and texts the owner a summary after each call.
+3. It answers calls, captures the caller's details and preferred time, marks urgent calls, and texts the owner to confirm the job. On Pro it books the job directly into the owner's calendar and can transfer urgent calls.
 
 The AI tells callers it is an AI assistant if asked. It is not an emergency service.
 
 ## Pricing (USD, no contract, cancel anytime)
 
-- Starter: $284/month after a 7-day free trial. Up to 300 call minutes per month.
-- Pro: $490/month, billed from the day you sign up. Up to 800 call minutes per month, booking and urgent call transfer.
+- Starter: $284/month after a 7-day free trial. Answers every call 24/7, captures caller details and preferred time, texts the owner to confirm. Up to 300 call minutes per month. No calendar booking.
+- Pro: $490/month, billed from the day you sign up. Everything in Starter, plus booking directly into the owner's calendar and urgent call transfer. Up to 800 call minutes per month.
 - Extra minutes on either plan: $0.30 per minute.
 - Payments are processed by PayPal.
 
 ## Main pages
 
 - [Homepage](https://novacold.agency/): what NovaCold does, how it works, pricing and FAQ.
-- [AI receptionist for plumbers](https://novacold.agency/ai-receptionist-for-plumbers): emergency triage for leaks, booking and plumbing-specific FAQ.
+- [AI receptionist for plumbers](https://novacold.agency/ai-receptionist-for-plumbers): emergency triage for leaks, plan details and plumbing-specific FAQ.
 - [AI receptionist for HVAC companies](https://novacold.agency/ai-receptionist-for-hvac): no-heat and no-cooling triage, maintenance requests and HVAC-specific FAQ.
 - [Guide: how plumbing and HVAC businesses can stop losing jobs to missed calls](https://novacold.agency/guides/missed-calls-plumbing-hvac): an honest comparison of callbacks, office staff, answering services, online booking and AI receptionists.
 - [Start the free Starter trial](https://novacold.agency/checkout.html?plan=starter)

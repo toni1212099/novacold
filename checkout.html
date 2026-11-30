@@ -151,10 +151,10 @@
         <h1 id="s3">Your AI receptionist</h1>
         <p>Step 3 of 4 · Agent</p>
         <div class="co-fields">
-          <div class="field"><fieldset><legend>How should the AI handle bookings? <span class="req">*</span></legend><div class="chips">
+          <div class="field"><fieldset><legend>How should the AI handle bookings? <span class="req">*</span> <span class="hint" data-starter-hint>(Starter captures the preferred time and texts you to confirm)</span></legend><div class="chips">
             <label><input type="radio" name="booking" value="Callback" required><span>Callback</span></label>
             <label><input type="radio" name="booking" value="Time windows"><span>Time windows</span></label>
-            <label><input type="radio" name="booking" value="Calendar"><span>Calendar</span></label>
+            <label data-pro-only hidden><input type="radio" name="booking" value="Calendar"><span>Calendar (Pro)</span></label>
           </div></fieldset><p class="err">Please choose one.</p></div>
           <div class="field"><fieldset><legend>Which calls should the AI answer? <span class="req">*</span></legend><div class="chips">
             <label><input type="radio" name="callsToAnswer" value="Missed only" required><span>Missed only</span></label>

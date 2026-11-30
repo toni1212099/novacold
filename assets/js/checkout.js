@@ -37,6 +37,9 @@
     sw.textContent = 'Switch to ' + PLANS[other].name;
     sw.href = '?plan=' + other;
     $$('[data-pro-only]').forEach(function (el) { el.hidden = p !== 'pro'; });
+    // Calendar booking is Pro-only: never leave it selected on Starter.
+    if (p !== 'pro') $$('[data-pro-only] input[type=radio]').forEach(function (r) { r.checked = false; });
+    $$('[data-starter-hint]').forEach(function (el) { el.hidden = p === 'pro'; });
     document.title = 'Checkout: ' + info.name + ' | NovaCold';
     var url = new URL(location.href); url.searchParams.set('plan', p);
     history.replaceState(null, '', url);

@@ -73,6 +73,11 @@ export function validate(data) {
     }
     fields[name] = noFormula(v);
   }
+  // Calendar booking is a Pro feature.
+  if (data.plan !== 'pro' && fields['Booking method'] === 'Calendar') {
+    errors.booking = 'Not an allowed option';
+    fields['Booking method'] = undefined;
+  }
   fields['Plan'] = plan;
   fields['Status'] = 'Form filled';
   return { errors, fields };
