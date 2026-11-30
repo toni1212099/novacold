@@ -167,6 +167,43 @@ html.menu-open .site-header { background-color: #050b1a; border-color: rgb(255 2
   .nav-toggle, .mobile-menu, .menu-backdrop { display: none; }
 }
 
+/* ---------- Pricing cards + inline email links (shared by homepage and landing pages) ---------- */
+.pricing-grid { display: grid; gap: 1.25rem; max-width: 26rem; margin-left: auto; margin-right: auto; }
+@media (min-width: 720px) { .pricing-grid { max-width: 56rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pricing-card { display: flex; flex-direction: column; }
+.pricing-card-featured { border-color: rgb(34 211 238 / 0.35); }
+.pricing-price { display: flex; align-items: baseline; gap: 0.4rem; }
+.pricing-card .pricing-btn { width: 100%; justify-content: center; margin-top: auto; }
+.pricing-card ul { margin-bottom: 2rem; }
+.email-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.email-link:hover { color: #a5f3fc; }
+
+/* ---------- Landing pages + guide ---------- */
+.example-call { display: flex; flex-direction: column; gap: 10px; padding: 1.25rem; max-width: 26rem; width: 100%; margin: 0 auto; }
+.example-call .label { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #67e8f9; }
+.example-call .bubble { opacity: 1; transform: none; max-width: 90%; }
+.example-call .note { font-size: .75rem; color: #64748b; }
+.feature-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.feature-list li { display: flex; gap: .75rem; color: #cbd5e1; }
+.feature-list svg { flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-top: .15rem; color: #22d3ee; }
+.feature-list b { color: #fff; font-weight: 600; }
+.crumbs { font-size: .85rem; color: #64748b; }
+.crumbs a { color: #94a3b8; } .crumbs a:hover { color: #fff; }
+.guide { max-width: 44rem; margin: 0 auto; color: #cbd5e1; font-size: 1.075rem; line-height: 1.75; }
+.guide h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; }
+.guide h2 { font-size: 1.6rem; line-height: 1.25; margin-top: 2.75rem; margin-bottom: .75rem; color: #fff; }
+.guide h3 { font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: .4rem; color: #fff; }
+.guide p + p { margin-top: 1rem; }
+.guide ul, .guide ol { margin: 1rem 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
+.guide ul { list-style: disc; } .guide ol { list-style: decimal; }
+.guide li::marker { color: #22d3ee; }
+.guide strong { color: #fff; }
+.guide a:not(.btn) { color: #67e8f9; text-decoration: underline; text-underline-offset: 3px; }
+.guide .meta { margin-top: .75rem; font-size: .9rem; color: #64748b; }
+.guide .callout { margin-top: 2.5rem; padding: 1.5rem; }
+.guide .callout h2 { margin-top: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
 /* ---------- Reduced motion: no animations at all ---------- */
 @media (prefers-reduced-motion: reduce) {
   .ai-orb *, .typing i, .phone[data-state="ring"] .call-bar, .chat .bubble.show, .typing.show { animation: none !important; }

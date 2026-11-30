@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <title>NovaCold | 24/7 AI Receptionist for Service Businesses</title>
-  <meta name="description" content="Every missed call is a job your competitor gets. NovaCold's AI receptionist answers every call 24/7, books the job, and texts you the details. No contract. Free 7-day trial on Starter.">
+  <title>NovaCold | AI Receptionist for Plumbing &amp; HVAC Businesses</title>
+  <meta name="description" content="NovaCold's AI receptionist answers every call 24/7 for plumbing and HVAC businesses, books the job and texts you the details. Free 7-day trial on Starter.">
   <link rel="canonical" href="https://novacold.agency/">
   <meta name="theme-color" content="#040915">
   <meta name="color-scheme" content="dark">
@@ -41,40 +41,143 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home.css">
-  <style>
-    /* Pricing cards (kept inline so the page never depends on an extra CSS file). */
-    .pricing-grid { display: grid; gap: 1.25rem; max-width: 26rem; margin-left: auto; margin-right: auto; }
-    @media (min-width: 720px) { .pricing-grid { max-width: 56rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .pricing-card { display: flex; flex-direction: column; }
-    .pricing-card-featured { border-color: rgb(34 211 238 / 0.35); }
-    .pricing-price { display: flex; align-items: baseline; gap: 0.4rem; }
-    .pricing-card .pricing-btn { width: 100%; justify-content: center; margin-top: auto; }
-    .pricing-card ul { margin-bottom: 2rem; }
-    .paypal-slot { margin-top: 2rem; }
-    .paypal-slot [id^="paypal-button-container"] {
-      /* Light scheme makes PayPal's frames transparent, so the rounded panel shows through cleanly. */
-      color-scheme: light;
-      background: #f8fafc;
-      border-radius: 1.25rem;
-      padding: 1.25rem 1.25rem 0.75rem;
-      min-height: 7rem;
-      box-shadow: 0 0 0 1px rgb(34 211 238 / 0.25), 0 12px 40px -12px rgb(34 211 238 / 0.35);
-    }
-    .paypal-slot [id^="paypal-button-container"] iframe { color-scheme: light; }
-    .email-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
-    .email-link:hover { color: #a5f3fc; }
-  </style>
   <script src="site.config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "NovaCold",
-    "url": "https://novacold.agency/",
-    "logo": "https://novacold.agency/apple-touch-icon.png",
-    "description": "24/7 AI receptionists for service businesses. Answers every call, books the job, and texts the owner a summary."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://novacold.agency/#organization",
+        "name": "NovaCold",
+        "url": "https://novacold.agency/",
+        "email": "novacold.agency@gmail.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://novacold.agency/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://novacold.agency/#website",
+        "url": "https://novacold.agency/",
+        "name": "NovaCold",
+        "publisher": {
+          "@id": "https://novacold.agency/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://novacold.agency/#service",
+        "name": "NovaCold AI receptionist",
+        "serviceType": "AI receptionist for plumbing and HVAC businesses",
+        "description": "An AI voice receptionist that answers your business calls 24/7, collects caller details, books jobs or requests callbacks, and texts the owner a summary of every call.",
+        "provider": {
+          "@id": "https://novacold.agency/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Plumbing and HVAC businesses"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter",
+            "price": "284",
+            "priceCurrency": "USD",
+            "description": "Up to 300 call minutes per month. 7-day free trial, then $284/month. Extra minutes $0.30/min. No contract, cancel anytime.",
+            "url": "https://novacold.agency/checkout.html?plan=starter",
+            "availability": "https://schema.org/InStock",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "284",
+              "priceCurrency": "USD",
+              "unitText": "month",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "MON"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "490",
+            "priceCurrency": "USD",
+            "description": "Up to 800 call minutes per month, booking and urgent call transfer. $490/month, billed from the day you sign up. Extra minutes $0.30/min. No contract, cancel anytime.",
+            "url": "https://novacold.agency/checkout.html?plan=pro",
+            "availability": "https://schema.org/InStock",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "490",
+              "priceCurrency": "USD",
+              "unitText": "month",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "MON"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://novacold.agency/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will callers know it's AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It sounds natural and friendly, so most calls just flow. If a caller asks, it tells them the truth: it's an AI assistant for your business. We never make it pretend to be a person."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My customers want a real person.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They want a fast answer and a time someone will show up. Voicemail gives them neither. If a caller asks for a person, we can set it to pass the call to you or flag it for a quick callback. You decide the rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if it gets something wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get a text after every call, so you see exactly what was said and booked. If something's off, you call the customer back, and we fix its instructions. It only books inside the rules you give it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a new number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Keep the number your customers already know. You forward calls to the AI all the time, only after hours, or only when you don't pick up. We walk you through it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. There's no contract. Cancel anytime in your PayPal account under Automatic payments, or email us at novacold.agency@gmail.com and we'll cancel it within 24 hours."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -525,10 +628,15 @@
           </svg>
           <span class="text-base font-bold tracking-tight text-white">Nova<span class="text-cyan-300">Cold</span></span>
         </a>
-        <p class="mt-3 max-w-xs text-sm text-slate-500">24/7 AI receptionists for service businesses.</p>
+        <p class="mt-3 max-w-xs text-sm text-slate-500">24/7 AI receptionists for plumbing and HVAC businesses.</p>
       </div>
       <div class="flex flex-col gap-3 text-sm sm:items-end">
         <a href="mailto:novacold.agency@gmail.com" class="font-medium text-slate-300 hover:text-cyan-300" data-email>novacold.agency@gmail.com</a>
+        <nav class="footer-links" aria-label="Resources">
+          <a href="/ai-receptionist-for-plumbers" class="text-slate-400 hover:text-white">AI receptionist for plumbers</a>
+          <a href="/ai-receptionist-for-hvac" class="text-slate-400 hover:text-white">AI receptionist for HVAC</a>
+          <a href="/guides/missed-calls-plumbing-hvac" class="text-slate-400 hover:text-white">Guide: stop losing jobs to missed calls</a>
+        </nav>
         <nav class="flex gap-5" aria-label="Legal">
           <a href="privacy.html" class="text-slate-400 hover:text-white">Privacy</a>
           <a href="terms.html" class="text-slate-400 hover:text-white">Terms</a>
