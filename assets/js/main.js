@@ -280,8 +280,10 @@
     if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
   }
 
-  /* ---------------- Hero waveform background ---------------- */
+  /* ---------------- Hero waveform background (desktop only, >= 1024px) ---------------- */
+  // Below 1024px the canvas is display:none in home.css and is never measured, drawn or animated.
   var canvas = $('[data-wave]');
+  var waveMq = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: true };
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, dpr = 1;
@@ -325,20 +327,32 @@
       ctx.globalCompositeOperation = 'source-over';
     };
 
-    resize();
+    if (waveMq.matches) resize();
     var rafId = 0, waveVisible = true;
     var loop = function (ms) { draw(ms / 1000); rafId = requestAnimationFrame(loop); };
-    var startWave = function () { if (!rafId && !reduceMotion) rafId = requestAnimationFrame(loop); };
+    var startWave = function () { if (!rafId && !reduceMotion && waveMq.matches) rafId = requestAnimationFrame(loop); };
     var stopWave = function () { cancelAnimationFrame(rafId); rafId = 0; };
 
     var resizeTimer;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { resize(); if (reduceMotion) draw(1.2); }, 120);
+      resizeTimer = setTimeout(function () {
+        if (!waveMq.matches) return;
+        resize(); if (reduceMotion) draw(1.2);
+      }, 120);
     });
+    // Crossing 1024px (rotating a tablet, resizing a window): start or stop cleanly.
+    var onWaveMq = function () {
+      if (waveMq.matches) {
+        resize();
+        if (reduceMotion) draw(1.2); else if (waveVisible && !document.hidden) startWave();
+      } else stopWave();
+    };
+    if (waveMq.addEventListener) waveMq.addEventListener('change', onWaveMq);
+    else if (waveMq.addListener) waveMq.addListener(onWaveMq);
 
     if (reduceMotion) {
-      draw(1.2); // one still frame
+      if (waveMq.matches) draw(1.2); // one still frame
     } else {
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {

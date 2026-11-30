@@ -31,6 +31,11 @@
 }
 .hero-chips svg { width: 1rem; height: 1rem; }
 
+/* ---------- Hero waveform canvas: desktop only ----------
+   Hidden below 1024px from the first paint (this file loads in <head>), so it can never flash
+   on phones or tablets. main.js also never draws or animates it below 1024px. */
+@media (max-width: 1023.98px) { [data-wave] { display: none !important; } }
+
 /* ---------- Visual column: orb + phone ---------- */
 .hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; }
 .hero-visual .phone { position: relative; z-index: 2; }
