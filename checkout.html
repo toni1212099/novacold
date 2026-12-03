@@ -118,8 +118,8 @@
         <div class="co-fields">
           <div class="field"><label for="fullName">Full name <span class="req">*</span></label><input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100" required><p class="err">Please enter your full name.</p></div>
           <div class="field"><label for="businessName">Business name <span class="req">*</span></label><input id="businessName" name="businessName" type="text" autocomplete="organization" maxlength="150" required><p class="err">Please enter your business name.</p></div>
-          <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required><p class="err">Please enter a valid email.</p></div>
-          <div class="field"><label for="mobile">Mobile <span class="req">*</span> <span class="hint">(we text you job summaries here)</span></label><input id="mobile" name="mobile" type="tel" autocomplete="tel" maxlength="30" required data-phone><p class="err">Please enter a valid mobile number.</p></div>
+          <div class="field"><label for="email">Email <span class="req">*</span> <span class="hint">(we email you job details here)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required><p class="err">Please enter a valid email.</p></div>
+          <div class="field"><label for="mobile">Mobile <span class="req">*</span> <span class="hint">(so we can reach you)</span></label><input id="mobile" name="mobile" type="tel" autocomplete="tel" maxlength="30" required data-phone><p class="err">Please enter a valid mobile number.</p></div>
           <div class="field"><label for="businessPhone">Business phone customers call <span class="req">*</span></label><input id="businessPhone" name="businessPhone" type="tel" maxlength="30" required data-phone><p class="err">Please enter a valid phone number.</p></div>
           <div class="field"><label for="website">Website <span class="hint">(optional)</span></label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com" data-url><p class="err">Please enter a valid website, or leave it empty.</p></div>
         </div>
@@ -151,10 +151,10 @@
         <h1 id="s3">Your AI receptionist</h1>
         <p>Step 3 of 4 · Agent</p>
         <div class="co-fields">
-          <div class="field"><fieldset><legend>How should the AI handle bookings? <span class="req">*</span> <span class="hint" data-starter-hint>(Starter captures the preferred time and texts you to confirm)</span></legend><div class="chips">
+          <div class="field"><fieldset><legend>How should the AI handle bookings? <span class="req">*</span></legend><div class="chips">
             <label><input type="radio" name="booking" value="Callback" required><span>Callback</span></label>
             <label><input type="radio" name="booking" value="Time windows"><span>Time windows</span></label>
-            <label data-pro-only hidden><input type="radio" name="booking" value="Calendar"><span>Calendar (Pro)</span></label>
+            <label><input type="radio" name="booking" value="Calendar"><span>Calendar</span></label>
           </div></fieldset><p class="err">Please choose one.</p></div>
           <div class="field"><fieldset><legend>Which calls should the AI answer? <span class="req">*</span></legend><div class="chips">
             <label><input type="radio" name="callsToAnswer" value="Missed only" required><span>Missed only</span></label>
